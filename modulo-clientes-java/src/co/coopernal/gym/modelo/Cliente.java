@@ -48,7 +48,7 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return String.format("%-4d %-12s %-22s %-32s %-12s %-11s %s",
+        return String.format("%-4d %-12s %-22s %-32s %-12s %-13s %s",
                 id, cedula, nombre, correo, telefono, plan, activo ? "Activo" : "Inactivo");
     }
 }
