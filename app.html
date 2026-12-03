@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#2E2A2E">
+  <title>Gym Coopernal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="cuerpo-app">
+  <!--
+    SHELL DE LA APLICACIÓN (Fases 3 y 4)
+    Menú lateral por rol (el del mockup) + barra superior + zona de vistas.
+    Cada vista la pinta un módulo registrado en Gym.router según el hash:
+      #/mi-membresia, #/planes, #/clases, #/mis-pagos, #/notificaciones,
+      #/actividad, #/perfil, #/proteinas        → js/modules/portal-cliente.js
+      #/inicio, #/membresias, #/usuarios, #/usuario, #/acceso, #/bitacora → js/modules/gestion.js
+      #/inventario, #/calendario, #/zona-humeda (+ clases y proteínas del personal) → js/modules/operacion.js
+      #/configuracion                           → js/modules/configuracion.js
+    En celular el menú lateral pasa a ser un menú desplegable (decisión de la Fase 1).
+  -->
+  <a class="enlace-saltar" href="#vista" id="saltar">Saltar al contenido</a>
+
+  <div class="shell">
+    <!-- Menú lateral -->
+    <aside class="lateral" id="lateral" aria-label="Menú principal">
+      <div class="lateral-cabecera">
+        <img src="assets/img/logo.svg" alt="" width="32" height="32">
+        <span class="lateral-nombre">Gym Coopernal</span>
+      </div>
+
+      <nav class="lateral-contenido" id="menu"><!-- lo construye js/app.js según el rol --></nav>
+
+      <div class="lateral-pie">
+        <a class="usuario-info" href="#/perfil">
+          <span class="avatar" id="u-iniciales" aria-hidden="true">?</span>
+          <span class="usuario-datos">
+            <span class="usuario-nombre" id="u-nombre">—</span>
+            <span class="usuario-rol" id="u-rol">—</span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-secundario btn-bloque btn-sm" id="salir">
+          <svg class="icono" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar sesión
+        </button>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <!-- Barra superior -->
+      <header class="barra-superior">
+        <button type="button" class="btn-icono btn-menu" id="btn-menu" aria-controls="lateral" aria-expanded="false" aria-label="Abrir menú"></button>
+        <a class="barra-marca" href="#/">
+          <img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Gym Coopernal</span>
+        </a>
+        <span class="barra-titulo" id="barra-titulo"></span>
+        <a class="btn-icono campana" id="campana" href="#/notificaciones" aria-label="Notificaciones" hidden>
+          <span class="contador" id="contador" hidden>0</span>
+        </a>
+      </header>
+
+      <main class="vista" id="vista" tabindex="-1">
+        <p class="texto-suave">Cargando…</p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Fondo oscuro detrás del menú desplegable en celular -->
+  <div class="velo" id="velo" hidden></div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Datos y núcleo (mismo orden que en la Fase 2 + módulos nuevos) -->
+  <script src="data/datos.seed.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/seed.js"></script>
+  <script src="js/core/db.js"></script>
+  <script src="js/core/permissions.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/actividad.js"></script>
+  <script src="js/core/membresias.js"></script>
+  <script src="js/core/clases.js"></script>
+  <script src="js/core/usuarios.js"></script>
+  <script src="js/core/router.js"></script>
+  <!-- Componentes de interfaz -->
+  <script src="js/ui/toast.js"></script>
+  <script src="js/ui/icons.js"></script>
+  <script src="js/ui/modal.js"></script>
+  <script src="js/ui/vista.js"></script>
+  <script src="js/ui/graficos.js"></script>
+  <!-- Módulos (vistas). operacion.js va después de portal-cliente.js porque amplía sus rutas -->
+  <script src="js/modules/portal-cliente.js"></script>
+  <script src="js/modules/gestion.js"></script>
+  <script src="js/modules/operacion.js"></script>
+  <script src="js/modules/configuracion.js"></script>
+  <!-- Arranque del shell (debe ir al final) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#2E2A2E">
+  <title>Iniciar sesión · Gym Coopernal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+
+  <!-- Tipografía de títulos (opcional: sin conexión se usa la fuente de respaldo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+
+  <!-- Estilos: primero la base, después los ajustes para pantallas pequeñas -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="enlace-saltar" href="#contenido">Saltar al formulario</a>
+
+  <div class="auth">
+
+    <!-- ===== Columna de marca (en celular se reduce a una cabecera) ===== -->
+    <aside class="auth-marca">
+      <a class="marca" href="login.html" aria-label="Gym Coopernal, inicio">
+        <img src="assets/img/logo.svg" alt="" width="44" height="44">
+        <span class="marca-nombre">Gym Coopernal</span>
+      </a>
+
+      <div class="marca-bloque">
+        <h1 class="marca-lema">Tu gimnasio,<br><em>bajo control.</em></h1>
+        <p class="marca-texto">Usuarios, membresías, accesos, inventario y operación diaria en un solo lugar.</p>
+      </div>
+
+      <ul class="marca-lista marca-bloque" aria-label="Qué incluye el sistema">
+        <li>Control de ingreso por cédula en segundos</li>
+        <li>Membresías, pagos y recibos</li>
+        <li>Inventario, calendario y zonas húmedas</li>
+      </ul>
+    </aside>
+
+    <!-- ===== Columna del formulario ===== -->
+    <main class="auth-panel" id="contenido">
+      <div class="tarjeta">
+
+        <!-- Aviso global (errores de carga o de sesión) -->
+        <div id="alerta-global" class="alerta alerta-error" role="alert" hidden></div>
+
+        <!-- ================= VISTA 1: Iniciar sesión / Registrarse ================= -->
+        <div id="vista-acceso" class="vista">
+          <div class="auth-encabezado">
+            <h2>Bienvenido</h2>
+            <p>Inicia sesión o crea una cuenta para continuar.</p>
+          </div>
+
+          <div class="pestanas" role="tablist" aria-label="Acceso al sistema" style="margin-top: var(--espacio-5)">
+            <button class="pestana" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login" type="button">Iniciar sesión</button>
+            <button class="pestana" role="tab" id="tab-registro" aria-selected="false" aria-controls="panel-registro" tabindex="-1" type="button">Registrarse</button>
+          </div>
+
+          <!-- ---------- Panel: iniciar sesión ---------- -->
+          <div role="tabpanel" id="panel-login" aria-labelledby="tab-login" style="margin-top: var(--espacio-5)">
+            <form id="form-login" class="formulario" novalidate>
+              <div id="error-login" class="alerta alerta-error" role="alert" hidden></div>
+
+              <div class="campo">
+                <label for="login-identificador">Correo o cédula</label>
+                <input id="login-identificador" name="identificador" type="text" autocomplete="username"
+                       autocapitalize="none" spellcheck="false" placeholder="tu@correo.com o 1017123456" required>
+              </div>
+
+              <div class="campo">
+                <label for="login-contrasena">Contraseña</label>
+                <div class="campo-clave">
+                  <input id="login-contrasena" name="contrasena" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                  <button type="button" class="ver-clave" data-ver="login-contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="fila-enlace">
+                <button type="button" class="btn-enlace" id="ir-recuperar">¿Olvidaste tu contraseña?</button>
+              </div>
+
+              <button type="submit" class="btn btn-primario btn-bloque">Iniciar sesión</button>
+            </form>
+          </div>
+
+          <!-- ---------- Panel: registro ---------- -->
+          <div role="tabpanel" id="panel-registro" aria-labelledby="tab-registro" hidden style="margin-top: var(--espacio-5)">
+            <form id="form-registro" class="formulario" novalidate>
+              <div class="campo">
+                <label for="reg-nombre">Nombre completo</label>
+                <input id="reg-nombre" name="nombre" type="text" autocomplete="name" placeholder="Juan Pérez" maxlength="100" required>
+                <p class="campo-error" id="reg-nombre-error" hidden></p>
+              </div>
+
+              <div class="fila-doble">
+                <div class="campo">
+                  <label for="reg-cedula">Cédula</label>
+                  <input id="reg-cedula" name="cedula" type="text" inputmode="numeric" autocomplete="off" placeholder="1017123456" maxlength="12" required>
+                  <p class="campo-error" id="reg-cedula-error" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="reg-telefono">Teléfono <span class="opcional">(opcional)</span></label>
+                  <input id="reg-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="3001234567" maxlength="20">
+                  <p class="campo-error" id="reg-telefono-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="campo">
+                <label for="reg-email">Correo electrónico</label>
+                <input id="reg-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tu@correo.com" maxlength="100" required>
+                <p class="campo-error" id="reg-email-error" hidden></p>
+              </div>
+
+              <div class="campo">
+                <label for="reg-contrasena">Contraseña</label>
+                <div class="campo-clave">
+                  <input id="reg-contrasena" name="contrasena" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" maxlength="64" aria-describedby="reg-contrasena-ayuda" required>
+                  <button type="button" class="ver-clave" data-ver="reg-contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div class="medidor" id="reg-medidor" data-nivel="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <p class="medidor-texto" id="reg-medidor-texto" aria-live="polite"></p>
+                <p class="campo-ayuda" id="reg-contrasena-ayuda">Al menos 8 caracteres, con letras y números.</p>
+                <p class="campo-error" id="reg-contrasena-error" hidden></p>
+              </div>
+
+              <div class="campo">
+                <label for="reg-confirmar">Confirmar contraseña</label>
+                <input id="reg-confirmar" name="confirmar" type="password" autocomplete="new-password" placeholder="Repite la contraseña" maxlength="64" required>
+                <p class="campo-error" id="reg-confirmar-error" hidden></p>
+              </div>
+
+              <button type="submit" class="btn btn-primario btn-bloque">Crear cuenta</button>
+              <p class="campo-ayuda">Las cuentas nuevas se crean con rol <strong>Cliente</strong>. La recepción te asignará tu membresía.</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================= VISTA 2: Recuperar contraseña ================= -->
+        <div id="vista-recuperar" class="vista" hidden>
+          <div class="auth-encabezado">
+            <h2>Recuperar contraseña</h2>
+            <p id="recuperar-descripcion">Escribe tu correo y te enviaremos un código de 6 dígitos.</p>
+          </div>
+
+          <!-- Paso 1: pedir el código -->
+          <form id="form-recuperar-1" class="formulario" style="margin-top: var(--espacio-5)" novalidate>
+            <div class="campo">
+              <label for="rec-email">Correo electrónico</label>
+              <input id="rec-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tu@correo.com" required>
+              <p class="campo-error" id="rec-email-error" hidden></p>
+            </div>
+            <button type="submit" class="btn btn-primario btn-bloque">Enviar código</button>
+            <button type="button" class="btn btn-secundario btn-bloque" data-volver>Volver al inicio de sesión</button>
+          </form>
+
+          <!-- Paso 2: código + nueva contraseña -->
+          <form id="form-recuperar-2" class="formulario" style="margin-top: var(--espacio-5)" hidden novalidate>
+            <div id="correo-simulado" class="correo-simulado" hidden>
+              <strong>📧 Correo simulado (solo demostración)</strong>
+              <span id="correo-simulado-texto"></span>
+              <span class="codigo" id="correo-simulado-codigo"></span>
+              <span class="campo-ayuda">En un sistema real este código llegaría a tu bandeja de entrada.</span>
+            </div>
+
+            <div class="campo">
+              <label for="rec-codigo">Código de 6 dígitos</label>
+              <input id="rec-codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+              <p class="campo-error" id="rec-codigo-error" hidden></p>
+            </div>
+            <div class="campo">
+              <label for="rec-nueva">Nueva contraseña</label>
+              <input id="rec-nueva" name="nueva" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" maxlength="64" required>
+              <p class="campo-error" id="rec-nueva-error" hidden></p>
+            </div>
+            <div class="campo">
+              <label for="rec-confirmar">Confirmar nueva contraseña</label>
+              <input id="rec-confirmar" name="confirmar" type="password" autocomplete="new-password" placeholder="Repite la contraseña" maxlength="64" required>
+              <p class="campo-error" id="rec-confirmar-error" hidden></p>
+            </div>
+            <div id="error-recuperar" class="alerta alerta-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-primario btn-bloque">Cambiar contraseña</button>
+            <button type="button" class="btn btn-secundario btn-bloque" data-volver>Cancelar</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== Credenciales de demostración (se leen de data/datos.json → config.credencialesDemo) ===== -->
+      <details class="demo" id="demo">
+        <summary>Cuentas de demostración</summary>
+        <div class="demo-cuerpo">
+          <p class="demo-aviso">Solo para pruebas del prototipo. Pulsa «Usar» para rellenar el formulario.</p>
+          <div id="demo-lista"></div>
+          <button type="button" class="btn btn-secundario" id="reiniciar-demo">Restablecer datos de demostración</button>
+        </div>
+      </details>
+    </main>
+  </div>
+
+  <!-- Contenedor de avisos temporales (Gym.ui.toast) -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Scripts clásicos (sin módulos ES) en orden de dependencia -->
+  <script src="data/datos.seed.js"></script>   <!-- respaldo de datos para file:// -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/seed.js"></script>
+  <script src="js/core/db.js"></script>
+  <script src="js/core/permissions.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/ui/toast.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

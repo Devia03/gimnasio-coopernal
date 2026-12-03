@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gym Coopernal">
+  <!-- Fondo: esquina redondeada con el color de acento cálido -->
+  <rect width="64" height="64" rx="14" fill="#DE693D"/>
+  <!-- Mancuerna: barra central y discos a cada lado -->
+  <g fill="#1F1B1F">
+    <rect x="22" y="29" width="20" height="6" rx="2"/>
+    <rect x="14" y="19" width="7" height="26" rx="2.5"/>
+    <rect x="43" y="19" width="7" height="26" rx="2.5"/>
+    <rect x="8" y="25" width="5" height="14" rx="2"/>
+    <rect x="51" y="25" width="5" height="14" rx="2"/>
+  </g>
+</svg>
