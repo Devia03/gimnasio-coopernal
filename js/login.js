@@ -338,7 +338,15 @@
 
   function iniciar() {
     // Si ya hay una sesión válida, no tiene sentido mostrar el login
-    if (Gym.auth.sesion()) { Gym.auth.irAInicio(); return; }
+    // Si el panel nos devolvió sin sesión pero aquí sí la vemos, el navegador no comparte
+    // localStorage entre páginas abiertas como archivo (Firefox con file://). Se corta el ciclo.
+    const devueltoSinSesion = /[?&]sin-sesion=1/.test(window.location.search);
+    if (Gym.auth.sesion()) {
+      if (!devueltoSinSesion) { Gym.auth.irAInicio(); return; }
+      Gym.auth.cerrarSesion();
+      mostrarAlerta($('#alerta-global'), 'Este navegador no comparte la sesión entre páginas abiertas como archivo (pasa en Firefox). ' +
+        'Abre el sistema con el archivo iniciar_servidor.bat, o usa Edge o Chrome.');
+    }
 
     if (Gym.store.enMemoria) {
       mostrarAlerta($('#alerta-global'), 'Tu navegador bloquea el almacenamiento local: la sesión y los datos se perderán al recargar.');

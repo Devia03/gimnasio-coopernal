@@ -80,7 +80,8 @@ Gym.auth = (function () {
    */
   function requerirSesion(rolesPermitidos) {
     const s = sesion();
-    if (!s) { window.location.replace(PAGINA_LOGIN); return null; }
+    // Se marca la redirección para que el login detecte un posible ciclo (ver login.js)
+    if (!s) { window.location.replace(PAGINA_LOGIN + '?sin-sesion=1'); return null; }
 
     // Fase 4: un Administrador puede desactivar la cuenta o cambiar el rol mientras
     // la sesión está abierta. Se aplica en la siguiente navegación.
