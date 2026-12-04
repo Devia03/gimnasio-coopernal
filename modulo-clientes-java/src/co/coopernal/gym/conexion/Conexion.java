@@ -1,19 +1,22 @@
 package co.coopernal.gym.conexion;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 /**
  * Administra la conexion a la base de datos MySQL usando JDBC.
- * Proyecto Gym Coopernal - Modulo de clientes.
+ * Los datos de conexion se leen del archivo config.properties (no se guardan en el codigo
+ * ni en el repositorio). Ver config.example.properties.
  */
 public class Conexion {
 
-    // Datos de conexion (XAMPP por defecto: usuario root sin contrasena)
-    private static final String URL = "jdbc:mysql://localhost:3306/gym_coopernal";
-    private static final String USUARIO = "root";
-    private static final String CONTRASENA = "";
+    private static final String ARCHIVO_CONFIG = "config.properties";
+    private static Properties configuracion;
 
     private Conexion() {
         // Clase utilitaria: no se instancia
@@ -22,10 +25,29 @@ public class Conexion {
     /**
      * Abre y retorna una conexion nueva a la base de datos.
      *
-     * @return conexion activa a gym_coopernal
-     * @throws SQLException si no se puede conectar
+     * @return conexion activa a la base configurada
+     * @throws SQLException si no se puede leer la configuracion o conectar
      */
     public static Connection obtenerConexion() throws SQLException {
-        return DriverManager.getConnection(URL, USUARIO, CONTRASENA);
+        Properties config = obtenerConfiguracion();
+        return DriverManager.getConnection(
+                config.getProperty("db.url"),
+                config.getProperty("db.usuario"),
+                config.getProperty("db.contrasena", ""));
+    }
+
+    /** Carga config.properties una sola vez. */
+    private static synchronized Properties obtenerConfiguracion() throws SQLException {
+        if (configuracion == null) {
+            Properties propiedades = new Properties();
+            try (InputStream entrada = new FileInputStream(ARCHIVO_CONFIG)) {
+                propiedades.load(entrada);
+            } catch (IOException e) {
+                throw new SQLException("No se encontro " + ARCHIVO_CONFIG
+                        + ". Copia config.example.properties como config.properties y escribe los datos de conexion.");
+            }
+            configuracion = propiedades;
+        }
+        return configuracion;
     }
 }

@@ -65,3 +65,11 @@ modulo-clientes-java/
 - Separación por capas: conexión, modelo, acceso a datos (DAO), servicio (reglas de negocio) y presentación (menú).
 - Consultas con `PreparedStatement` (evita inyección SQL) y `try-with-resources` para cerrar conexiones.
 - Comentarios Javadoc en clases y métodos.
+
+## Ajustes de calidad (GA11)
+
+1. En phpMyAdmin > SQL ejecuta `sql/gym_coopernal.sql` (crea la tabla `usuarios`) y luego `sql/usuario_app.sql` (crea el usuario `gym_app` con contrasena).
+2. Copia `config.example.properties` como `config.properties` y escribe la contrasena de `gym_app`. Este archivo no se sube a GitHub.
+3. Ejecuta el sistema: la primera vez pide crear el usuario administrador; despues pide iniciar sesion. Tras 3 intentos fallidos el usuario queda bloqueado.
+4. Pruebas unitarias: `powershell -ExecutionPolicy Bypass -File ejecutar_pruebas.ps1`
+5. Medicion de desempeno (1.000 clientes): `java -cp "bin;lib/*" co.coopernal.gym.herramientas.MedicionDesempeno`

@@ -30,6 +30,9 @@ public enum PlanMembresia {
      * @return el plan, o null si el nombre no corresponde a ninguno
      */
     public static PlanMembresia desdeNombre(String nombre) {
+        if (nombre == null) {
+            return null;
+        }
         for (PlanMembresia plan : values()) {
             if (plan.nombre.equalsIgnoreCase(nombre.trim())) {
                 return plan;

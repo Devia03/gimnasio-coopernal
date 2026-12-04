@@ -25,6 +25,17 @@ CREATE TABLE IF NOT EXISTS membresias (
   CONSTRAINT fk_membresia_cliente FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
 );
 
+-- Seguridad: usuarios del sistema (contrasena guardada como hash PBKDF2 con sal)
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario VARCHAR(40) NOT NULL UNIQUE,
+  hash VARCHAR(100) NOT NULL,
+  sal VARCHAR(50) NOT NULL,
+  rol VARCHAR(20) NOT NULL,
+  intentos_fallidos INT NOT NULL DEFAULT 0,
+  bloqueado BOOLEAN NOT NULL DEFAULT FALSE
+);
+
 -- Datos de prueba
 INSERT IGNORE INTO clientes (cedula, nombre, correo, telefono, plan) VALUES
 ('1017123404', 'Cliente Demo', 'cliente@coopernal.demo', '3001234567', 'Mensual'),
